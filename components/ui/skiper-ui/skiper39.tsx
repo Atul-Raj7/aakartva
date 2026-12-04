@@ -48,19 +48,46 @@ const CrowdCanvas = ({
       scale,
     };
 
+    // TYPES
+    type Stage = {
+      width: number;
+      height: number;
+    };
+
+    type WalkProps = {
+      startX: number;
+      startY: number;
+      endX: number;
+    };
+
+    type Peep = {
+      image: HTMLImageElement;
+      rect: number[];
+      width: number;
+      height: number;
+      drawArgs: [HTMLImageElement, number, number, number, number, number, number, number, number];
+      x: number;
+      y: number;
+      anchorY: number;
+      scaleX: number;
+      walk: gsap.core.Timeline | null;
+      setRect: (rect: number[]) => void;
+      render: (ctx: CanvasRenderingContext2D) => void;
+    };
+
     // UTILS
     const randomRange = (min: number, max: number) =>
       min + Math.random() * (max - min);
-    const randomIndex = (array: any[]) => randomRange(0, array.length) | 0;
-    const removeFromArray = (array: any[], i: number) => array.splice(i, 1)[0];
-    const removeItemFromArray = (array: any[], item: any) =>
+    const randomIndex = <T,>(array: T[]) => randomRange(0, array.length) | 0;
+    const removeFromArray = <T,>(array: T[], i: number) => array.splice(i, 1)[0];
+    const removeItemFromArray = <T,>(array: T[], item: T) =>
       removeFromArray(array, array.indexOf(item));
-    const removeRandomFromArray = (array: any[]) =>
+    const removeRandomFromArray = <T,>(array: T[]) =>
       removeFromArray(array, randomIndex(array));
-    const getRandomFromArray = (array: any[]) => array[randomIndex(array) | 0];
+    const getRandomFromArray = <T,>(array: T[]) => array[randomIndex(array) | 0];
 
     // TWEEN FACTORIES
-    const resetPeep = ({ stage, peep }: { stage: any; peep: any }) => {
+    const resetPeep = ({ stage, peep }: { stage: Stage; peep: Peep }): WalkProps => {
       const direction = Math.random() > 0.5 ? 1 : -1;
       // const offsetY = 100 - 250 * gsap.parseEase("power2.in")(Math.random());
       const offsetY = 50;
@@ -89,8 +116,8 @@ const CrowdCanvas = ({
       };
     };
 
-    const normalWalk = ({ peep, props }: { peep: any; props: any }) => {
-      const { startX, startY, endX } = props;
+    const normalWalk = ({ peep, props }: { peep: Peep; props: WalkProps }) => {
+      const { startY, endX } = props;
       const xDuration = 10;
       const yDuration = 0.25;
 
@@ -121,22 +148,6 @@ const CrowdCanvas = ({
 
     const walks = [normalWalk];
 
-    // TYPES
-    type Peep = {
-      image: HTMLImageElement;
-      rect: number[];
-      width: number;
-      height: number;
-      drawArgs: any[];
-      x: number;
-      y: number;
-      anchorY: number;
-      scaleX: number;
-      walk: any;
-      setRect: (rect: number[]) => void;
-      render: (ctx: CanvasRenderingContext2D) => void;
-    };
-
     // FACTORY FUNCTIONS
     const createPeep = ({
       image,
@@ -150,7 +161,7 @@ const CrowdCanvas = ({
         rect: [],
         width: 0,
         height: 0,
-        drawArgs: [],
+        drawArgs: [image, 0, 0, 0, 0, 0, 0, 0, 0],
         x: 0,
         y: 0,
         anchorY: 0,
@@ -160,7 +171,17 @@ const CrowdCanvas = ({
           peep.rect = rect;
           peep.width = rect[2] * config.scale;
           peep.height = rect[3] * config.scale;
-          peep.drawArgs = [peep.image, ...rect, 0, 0, peep.width, peep.height];
+          peep.drawArgs = [
+            peep.image,
+            rect[0],
+            rect[1],
+            rect[2],
+            rect[3],
+            0,
+            0,
+            peep.width,
+            peep.height,
+          ];
         },
         render: (ctx: CanvasRenderingContext2D) => {
           ctx.save();
@@ -225,7 +246,7 @@ const CrowdCanvas = ({
           : availablePeeps.length;
 
       for (let i = 0; i < count; i++) {
-        addPeepToCrowd().walk.progress(Math.random());
+        addPeepToCrowd().walk?.progress(Math.random());
       }
     };
 
@@ -276,7 +297,7 @@ const CrowdCanvas = ({
       canvas.height = stage.height * devicePixelRatio;
 
       crowd.forEach((peep) => {
-        peep.walk.kill();
+        peep.walk?.kill();
       });
 
       crowd.length = 0;

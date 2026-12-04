@@ -1,41 +1,44 @@
 "use client";
 
-import { WordsPreloader } from "@/ui/words-preloader";
-import { CrowdCanvas } from "@/components/ui/skiper-ui/skiper39";
+import { WordsPreloader } from "@/components/ui/words-preloader";
+import { AakartvaLogo } from "@/components/aakartva-logo";
+import { NoiseOverlay } from "@/components/blueprint/noise-overlay";
+import { Navbar } from "@/components/blueprint/navbar";
+import { HeroVideo } from "@/components/blueprint/hero-video";
+import { HeroBlueprint } from "@/components/blueprint/hero-blueprint";
+import { ServicesSection } from "@/components/blueprint/services-section";
+import { CtaSection } from "@/components/blueprint/cta-section";
+import { Footer } from "@/components/blueprint/footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-dvh w-full flex flex-col items-center justify-center bg-[#121212] text-white selection:bg-white/20 overflow-hidden">
+    <div className="relative min-h-dvh w-full bg-surface text-ink selection:bg-brand-accent selection:text-white overflow-x-hidden">
       {/* Words preloader component (Skiper8 recreation) */}
       <WordsPreloader className="font-syne" />
 
-      {/* Landing page background matching preview */}
-      <main className="relative z-10 w-full flex flex-col items-center justify-center text-center px-4 pb-[26vh] sm:pb-[22vh]">
-        <h1
-          aria-label="AAKARTVA"
-          className="font-syne text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-none font-extrabold text-white flex items-center justify-center select-none tracking-[0.06em] sm:tracking-[0.12em]"
-        >
-          <span className="inline-block rotate-180">V</span>
-          <span className="inline-block rotate-180">V</span>
-          <span className="inline-block">K</span>
-          {/* Pulled closer to K to remove the optical gap */}
-          <span className="inline-block rotate-180 -ml-[0.12em]">V</span>
-          <span className="inline-block">R</span>
-          <span className="inline-block">T</span>
-          <span className="inline-block">V</span>
-          {/* Pulled closer to V to close the double-diverging diagonal void */}
-          <span className="inline-block rotate-180 -ml-[0.18em]">V</span>
-        </h1>
+      {/* Subtle grain overlay */}
+      <NoiseOverlay />
+
+      {/* Fixed Top Navigation with Book a Call CTA */}
+      <Navbar />
+
+      {/* Hero Section — AAKARTVA Logo untouched (font-syne, size, white) over rotating video */}
+      <header className="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-4 pt-16 text-center">
+        <HeroVideo />
+        <div className="relative z-10">
+          <AakartvaLogo />
+        </div>
+      </header>
+
+      {/* Homepage Content */}
+      <main className="relative z-10 mx-auto w-full max-w-7xl flex-grow px-6">
+        {/* <HeroBlueprint /> */}
+        <ServicesSection />
+        <CtaSection />
       </main>
 
-      <CrowdCanvas
-        src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/175711/open-peeps-sheet.png"
-        rows={15}
-        cols={7}
-        crowdSize={5}
-        scale={0.7}
-        className="h-[42vh] sm:h-[48vh] md:h-[52vh]"
-      />
+      {/* Footer with Restored CrowdCanvas */}
+      <Footer iconClassName="h-6 w-6" />
     </div>
   );
 }
