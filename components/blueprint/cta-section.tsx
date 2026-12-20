@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/lib/site-config";
+
 export function CtaSection() {
   return (
     <section
@@ -23,10 +25,10 @@ export function CtaSection() {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto">
           <a
-            href="mailto:hello@aakartva.com?subject=Book%20a%20Discovery%20Call"
+            href={SITE_CONFIG.contact.phoneHref}
             className="inline-flex items-center justify-center bg-brand-accent px-8 py-4 font-space-mono text-sm uppercase tracking-widest text-white transition-opacity hover:opacity-90"
           >
-            Book a Call
+            Call Us
           </a>
           <a
             href="#packages"

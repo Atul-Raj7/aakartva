@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/lib/site-config";
+
 const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Packages", href: "#packages" },
@@ -18,7 +20,7 @@ export function Navbar() {
             ΛΛKΛRTVA
           </span>
           <span className="mt-1 font-space-mono text-[8px] sm:text-[9px] font-bold tracking-[0.24em] text-ink-muted">
-            IDEAS • PEOPLE • TECHNOLOGY
+            {SITE_CONFIG.tagline}
           </span>
         </a>
 
@@ -35,12 +37,12 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Book a Call CTA */}
+        {/* Call Us CTA */}
         <a
-          href="#book-a-call"
+          href={SITE_CONFIG.contact.phoneHref}
           className="border border-brand-accent bg-brand-accent px-4 py-2 sm:px-5 sm:py-2.5 font-space-mono text-xs sm:text-sm uppercase tracking-wider text-white transition-colors hover:bg-transparent hover:text-brand-accent"
         >
-          Book a Call
+          Call Us
         </a>
       </nav>
     </header>
